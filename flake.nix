@@ -20,9 +20,10 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    # Pinned Mesa 26.2.6 for lennix: Mesa 26.3.1 ANV causes repeated i915 GPU
-    # hangs (ecode 12:1) on Raptor Lake under Vulkan load. Remove this input
-    # and the overlay in hosts/lennix once a fixed mesa lands in unstable.
+    # Pinned Mesa 26.2.6 for lennix (mesa#16963): ANV GPU hangs (ecode 12:1,
+    # Raptor Lake-P) in Genshin; on 26.2.6 the game is playable with rare
+    # hangs, on 26.3.x it fails to load. Remove this input and the overlay in
+    # hosts/lennix once mesa#16963 is fixed upstream.
     nixpkgs-mesa262.url = "github:nixos/nixpkgs/177d0540942fb205af6993b1d5fa0b57799e09f8";
 
     noctalia = {
@@ -60,6 +61,11 @@
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    pi-rewind = {
+      url = "github:arpagon/pi-rewind/91611ad87992fb7b635a41ba68f67916ff6e6ae3";
+      flake = false;
     };
 
     # Craft apps not packaged in nixpkgs (and no upstream binary cache):

@@ -9,7 +9,6 @@ let
   # Native Wayland file drag-and-drop is not supported by every app upstream.
   nixpkgsApps = [
     "photocraft"
-    "vectorcraft"
     "filmcraft"
     "lightcraft"
     "soundcraft"
@@ -19,6 +18,30 @@ let
     "cadcraft"
     "gridcraft"
   ];
+
+  # nixos-unstable f13cc22 (2026-12-06) builds vectorcraft 0.25.1 with a --replace-fail
+  # patch its own source doesn't match (fixed on master, not yet merged to
+  # nixos-unstable; storytold/craft-libs#492). Pin 0.24.1 — the last release nixpkgs
+  # built cleanly — keeping the exact src/cargoHash/postPatch of that build
+  # (nixpkgs 345e840b^) for a cache.nixos.org hit. The 0.24.1-era postPatch has no
+  # update-check substitute; that arrived with 0.25.1 in f17e374c. Drop this pin
+  # and move the name back into nixpkgsApps once nixos-unstable carries the fix.
+  vectorcraft = pkgs.vectorcraft.overrideAttrs (
+    _final: rec {
+      version = "0.24.1";
+      src = pkgs.fetchFromGitHub {
+        owner = "storytold";
+        repo = "vectorcraft";
+        tag = "v${version}";
+        hash = "sha256-d6euwjY0zs+JW7hM2Sqgsb+nHoLps7JhmDCGo24elHc=";
+      };
+      cargoHash = "sha256-K5Pm4G+8alH0mtyu6kyWP7/wc+OPmI1JBp15wvBKsb0=";
+      # [[patch.unused]] egui fork entries in Cargo.toml break cargo --offline in the sandbox.
+      postPatch = ''
+        sed -i -E '/^(egui_demo_lib|egui_inspection|egui_system_font_provider) = /d' Cargo.toml
+      '';
+    }
+  );
 
   # Not packaged in nixpkgs, and their official flakes build from source with
   # no binary cache. Fetch upstream's prebuilt Linux binaries instead; the
@@ -93,4 +116,6 @@ let
       };
     };
 in
-lib.genAttrs nixpkgsApps (name: pkgs.${name}) // lib.genAttrs binApps mkCraft
+lib.genAttrs nixpkgsApps (name: pkgs.${name})
+// { inherit vectorcraft; }
+// lib.genAttrs binApps mkCraft

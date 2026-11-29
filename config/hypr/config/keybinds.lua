@@ -11,7 +11,7 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(constants.explorer))
 hl.bind(mainMod .. " + SHIFT + I", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
-hl.bind(mainMod .. " + ALT + P", hl.dsp.exec_cmd("hyprpicker -a"))
+hl.bind(mainMod .. " + ALT + P", hl.dsp.exec_cmd("pick-color"))
 hl.bind(mainMod .. " + ALT + C", hl.dsp.exec_cmd("toggle-pc-sharing"))
 hl.bind(mainMod .. " + DELETE", hl.dsp.exec_cmd("hyprshutdown -t 'Shutting down...' --post-cmd 'shutdown now'"))
 

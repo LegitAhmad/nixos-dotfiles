@@ -132,7 +132,7 @@ system pin, keeping its derivation aligned with the published binary cache.
 | Keys | Action |
 | --- | --- |
 | Super+T / B / E | Foot / Helium / Thunar |
-| Super+A / V / W / N | Launcher / clipboard / wallpaper / notifications |
+| Super+V / W / N | Clipboard / wallpaper / notifications |
 | Super+, / Delete | Noctalia settings / session menu |
 | Super+Alt+P / C | Color picker / toggle PC sharing |
 | Super+Alt+L | Lock screen |
@@ -144,7 +144,7 @@ system pin, keeping its derivation aligned with the published binary cache.
 | Super+Space / Shift+Space | Toggle floating / focus floating versus tiling |
 | Super+[ / ] | Merge into or split out of a neighboring column |
 | Super+Ctrl+T | Toggle tabbed column display |
-| Super+O | Workspace overview |
+| Super+A | Workspace overview (type to launch; closes after launch) |
 | Super+1…9 / Shift+1…9 | Focus workspace / move column to workspace |
 | Super+Alt+1…9 | Move column to workspace without following |
 | Super+PageUp/PageDown | Previous/next workspace |

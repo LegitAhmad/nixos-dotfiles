@@ -10,6 +10,8 @@ date_format = "%A, %d %B"
 # Do not retain a password manager's last selection after it exits.
 clipboard_keep_from_closed_apps = false
 popup_shadows = false
+niri_overview_type_to_launch_enabled = true
+niri_overview_close_on_launch_enabled = true
 
 [shell.screenshot]
 save_to_file = false
@@ -35,6 +37,7 @@ layout = "simple"
 categories = false
 show_app_origin_indicator = false
 compact = true
+width = 560
 
 [shell.window_switcher]
 style = "compact"

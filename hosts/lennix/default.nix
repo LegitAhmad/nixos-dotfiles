@@ -16,12 +16,16 @@
 
   networking.hostName = "lennix";
 
-  # Mesa 26.3.1 ANV regression: repeated i915 GPU hangs (ecode 12:1, Raptor
-  # Lake iGPU) under Vulkan load, reproducible in ~3 minutes of Genshin.
-  # Pin mesa to 26.2.6 from the locked nixpkgs-mesa262 input (2026-11-17
-  # nixpkgs, all binaries on cache.nixos.org). Applied per host-arch so the
-  # 32-bit (i686) package set used by Steam/Proton pins correctly too.
-  # Remove together with the nixpkgs-mesa262 flake input once fixed upstream.
+  # mesa#16963 (https://gitlab.freedesktop.org/mesa/mesa/-/issues/16963):
+  # ANV deterministically hangs the i915 render engine (ecode 12:1) on the
+  # Raptor Lake-P Iris Xe in Genshin via DXVK. Present in 26.2.6/26.3.0/26.3.1
+  # but with different severity: on 26.2.6 the game runs at low graphics
+  # with only occasional hangs (Fontaine underwater, fast travel); on 26.3.x
+  # it fails to load at all. Pin the least-bad 26.2.6 from the locked
+  # nixpkgs-mesa262 input (2026-11-17 nixpkgs, all binaries on
+  # cache.nixos.org). Applied per host-arch so the 32-bit (i686) package set
+  # used by Steam/Proton pins correctly too. Remove together with the
+  # nixpkgs-mesa262 flake input once mesa#16963 is fixed upstream.
   nixpkgs.overlays = [
     (
       final: prev:

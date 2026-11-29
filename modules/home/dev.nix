@@ -47,6 +47,14 @@
       run chmod 600 "$configFile"
     '';
 
+  home.file.".omp/agent/extensions/pi-rewind".source = "${inputs.pi-rewind}/src";
+
+  # pi-rewind hooks /tree to offer file restoration with conversation navigation.
+  # OMP reserves Escape, so its own double-Escape shortcut cannot be registered.
+  home.activation.ompPiRewind = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run ${pkgs.llm-agents.omp}/bin/omp config set doubleEscapeAction tree
+  '';
+
   programs.jujutsu = {
     enable = true;
     settings = {

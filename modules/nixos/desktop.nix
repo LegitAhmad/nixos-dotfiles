@@ -90,6 +90,9 @@
   # Enable KDE Connect and open required firewall ports (TCP & UDP 1714:1764)
   programs.kdeconnect.enable = true;
 
+  # Enable LocalSend (open firewall port 53317 TCP/UDP for LAN transfers)
+  programs.localsend.enable = true;
+
   # Enable XDG Desktop Portals
   xdg.portal = {
     enable = true;
@@ -121,7 +124,11 @@
 
   # Enable ly display manager.
   services.displayManager = {
-    ly.enable = true;
+    ly = {
+      enable = true;
+      # nixpkgs' Ly module reads `tty` for TTYPath but only defaults `x_vt`.
+      settings.tty = 1;
+    };
   };
 
   # Delay display manager restart to allow systemd shutdown to cleanly stop the service before it respawns.

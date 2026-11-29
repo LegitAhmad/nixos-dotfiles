@@ -157,6 +157,12 @@ let
       ln -s $out/bin/localsend_app $out/bin/localsend
     '';
   };
+  # nixos-unstable pins discord stable 1.0.171, which is currently broken;
+  # hold 1.0.168 (the sources nixpkgs shipped until 2026-11-28) until a fixed
+  # release lands, then delete the JSON and this binding.
+  discordPackage = pkgs.discord.override {
+    source = builtins.fromJSON (builtins.readFile ./discord-1.0.168.json);
+  };
 in
 {
   xdg.configFile =
@@ -339,14 +345,13 @@ in
   # The complete native Crafting Apps suite, including each app's CLI/MCP tools.
   home.packages =
     lib.attrValues craftingApps
+    ++ [ discordPackage ]
     ++ (with pkgs; [
-      discord
       vesktop
       wl-clipboard
       grim
       slurp
       satty
-      hyprpicker
       nwg-look
       adw-gtk3
       proton-vpn
@@ -370,7 +375,13 @@ in
       llm-agents.cursor-agent
       llm-agents.claude-code
       inputs.serena.packages.${system}.default # Serena CLI and MCP server toolkit.
-    ]);
+    ])
+    ++ [
+      (pkgs.writeShellScriptBin "pick-color" ''
+        export PATH="${lib.makeBinPath (with pkgs; [ grim slurp wl-clipboard libnotify ])}:$PATH"
+        exec "${repoDir}/scripts/pick-color.sh" "$@"
+      '')
+    ];
 
   gtk = {
     enable = lib.mkDefault true;

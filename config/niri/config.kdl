@@ -179,10 +179,9 @@ binds {
     Mod+T hotkey-overlay-title="Terminal" { spawn "ghostty"; }
     Mod+B hotkey-overlay-title="Browser" { spawn "helium"; }
     Mod+E hotkey-overlay-title="Files" { spawn "thunar"; }
-    Mod+A hotkey-overlay-title="Application launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+V hotkey-overlay-title="Clipboard history" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
     Mod+W hotkey-overlay-title="Wallpaper picker" { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
-    Mod+Alt+P hotkey-overlay-title="Color picker" { spawn "hyprpicker" "-a"; }
+    Mod+Alt+P hotkey-overlay-title="Color picker" { spawn "pick-color"; }
     Mod+Alt+C hotkey-overlay-title="Toggle PC sharing" { spawn "toggle-pc-sharing"; }
     Mod+G hotkey-overlay-title="Toggle Auto-F (Genshin)" { spawn "autokey-toggle"; }
     Mod+F1 hotkey-overlay-title="Toggle AutoKey" { spawn "autokey-toggle"; }
@@ -192,7 +191,7 @@ binds {
     Mod+Alt+L repeat=false hotkey-overlay-title="Lock screen" { spawn "noctalia" "msg" "session" "lock"; }
 
     Mod+Q repeat=false { close-window; }
-    Mod+O repeat=false hotkey-overlay-title="Workspace overview" { toggle-overview; }
+    Mod+A repeat=false hotkey-overlay-title="Workspace overview" { toggle-overview; }
     Mod+grave repeat=false hotkey-overlay-title="Previous workspace" { focus-workspace-previous; }
     Mod+Shift+Tab { focus-column-left-or-last; }
     Mod+Tab { focus-column-right-or-first; }
